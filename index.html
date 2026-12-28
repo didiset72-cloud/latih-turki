@@ -6,7 +6,7 @@ body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-s
 header{background:var(--a);color:#fff;padding:14px 16px;border-bottom:6px double #4cc4cc}h1{margin:0;font-size:22px}
 main{max-width:640px;margin:auto;padding:12px 12px 90px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:2px solid var(--q)}
-nav button{flex:1;border:0;background:none;color:var(--t);padding:14px 2px}nav .on{color:var(--q);font-weight:700}
+nav button{flex:1;border:0;background:none;color:var(--t);padding:14px 0;font-size:13px}nav .on{color:var(--q);font-weight:700}
 .k{background:var(--c);border-left:4px solid var(--q);padding:10px 14px;margin:10px 0;border-radius:6px}
 b.tr{font-size:20px}small{display:block;opacity:.75}
 button{font:inherit;cursor:pointer}.b{background:var(--c);color:var(--t);border:1px solid var(--q);border-radius:20px;padding:5px 12px;margin:4px 4px 0 0}
@@ -15,7 +15,7 @@ button{font:inherit;cursor:pointer}.b{background:var(--c);color:var(--t);border:
 <script>
 const rows=s=>s.trim().split('\n').map(x=>x.split('|'));
 const W={
-Sapaan:`Merhaba|halo
+"Sapaan":`Merhaba|halo
 Günaydın|selamat pagi
 İyi günler|selamat siang
 İyi akşamlar|selamat malam (saat bertemu)
@@ -27,8 +27,16 @@ Rica ederim|sama-sama
 Lütfen|tolong
 Özür dilerim|saya minta maaf
 Evet|ya
-Hayır|tidak`,
-Angka:`bir|satu
+Hayır|tidak
+Selam|hai
+Nasılsınız|apa kabar (sopan)
+Tamam|baiklah, oke
+Affedersiniz|permisi
+Tebrikler|selamat (ucapan sukses)
+Geçmiş olsun|semoga lekas sembuh
+Kolay gelsin|semoga lancar
+Afiyet olsun|selamat menikmati`,
+"Angka":`bir|satu
 iki|dua
 üç|tiga
 dört|empat
@@ -39,8 +47,22 @@ sekiz|delapan
 dokuz|sembilan
 on|sepuluh
 yirmi|dua puluh
-yüz|seratus`,
-Orang:`ben|saya
+yüz|seratus
+sıfır|nol
+on bir|sebelas
+on iki|dua belas
+otuz|tiga puluh
+kırk|empat puluh
+elli|lima puluh
+altmış|enam puluh
+yetmiş|tujuh puluh
+seksen|delapan puluh
+doksan|sembilan puluh
+bin|seribu
+milyon|juta
+yarım|setengah
+birinci|pertama`,
+"Orang":`ben|saya
 sen|kamu
 o|dia
 biz|kami, kita
@@ -51,8 +73,26 @@ baba|ayah
 kardeş|saudara kandung
 arkadaş|teman
 öğretmen|guru
-öğrenci|murid, mahasiswa`,
-Benda:`ev|rumah
+öğrenci|murid, mahasiswa
+aile|keluarga
+çocuk|anak
+oğul|putra
+kız|anak perempuan
+abi|kakak laki-laki
+abla|kakak perempuan
+dede|kakek
+nine|nenek
+teyze|bibi (saudara ibu)
+amca|paman (saudara ayah)
+eş|pasangan
+bebek|bayi
+adam|pria
+kadın|wanita
+doktor|dokter
+polis|polisi
+misafir|tamu
+komşu|tetangga`,
+"Benda":`ev|rumah
 okul|sekolah
 kitap|buku
 kalem|pena
@@ -77,7 +117,197 @@ istemek|ingin|istiyorum
 bilmek|tahu|biliyorum
 sevmek|suka, sayang|seviyorum
 çalışmak|bekerja, belajar|çalışıyorum
-öğrenmek|mempelajari|öğreniyorum`};
+öğrenmek|mempelajari|öğreniyorum
+açmak|membuka|açıyorum
+kapatmak|menutup|kapatıyorum
+oturmak|duduk|oturuyorum
+kalkmak|bangun, berdiri|kalkıyorum
+yürümek|berjalan|yürüyorum
+koşmak|berlari|koşuyorum
+bakmak|melihat|bakıyorum
+dinlemek|mendengarkan|dinliyorum
+sormak|bertanya|soruyorum
+beklemek|menunggu|bekliyorum
+aramak|mencari, menelepon|arıyorum
+bulmak|menemukan|buluyorum
+yıkamak|mencuci|yıkıyorum
+pişirmek|memasak|pişiriyorum
+oynamak|bermain|oynuyorum
+gülmek|tertawa|gülüyorum
+ağlamak|menangis|ağlıyorum
+düşünmek|berpikir|düşünüyorum
+başlamak|mulai|başlıyorum
+bitirmek|menyelesaikan|bitiriyorum`,
+"Waktu":`bugün|hari ini
+yarın|besok
+dün|kemarin
+şimdi|sekarang
+sonra|nanti
+sabah|pagi
+öğle|siang
+akşam|sore
+gece|malam
+gün|hari
+hafta|minggu (7 hari)
+ay|bulan
+yıl|tahun
+saat|jam
+dakika|menit
+Pazartesi|Senin
+Salı|Selasa
+Çarşamba|Rabu
+Perşembe|Kamis
+Cuma|Jumat
+Cumartesi|Sabtu
+Pazar|Ahad`,
+"Sifat":`büyük|besar
+küçük|kecil
+iyi|baik
+kötü|buruk
+güzel|cantik, indah
+yeni|baru
+eski|lama
+sıcak|panas
+soğuk|dingin
+uzun|panjang
+kısa|pendek
+kolay|mudah
+zor|sulit
+hızlı|cepat
+yavaş|lambat
+pahalı|mahal
+ucuz|murah
+temiz|bersih
+kirli|kotor
+mutlu|bahagia
+üzgün|sedih
+yorgun|lelah
+hasta|sakit
+aç|lapar
+tok|kenyang`,
+"Warna":`kırmızı|merah
+mavi|biru
+yeşil|hijau
+sarı|kuning
+beyaz|putih
+siyah|hitam
+turuncu|jingga
+mor|ungu
+pembe|merah muda
+kahverengi|cokelat
+gri|abu-abu`,
+"Makanan":`yemek|makanan
+pirinç|beras
+pilav|nasi
+tavuk|ayam
+et|daging
+balık|ikan
+yumurta|telur
+süt|susu
+peynir|keju
+sebze|sayur
+meyve|buah
+elma|apel
+muz|pisang
+portakal|jeruk
+üzüm|anggur
+karpuz|semangka
+domates|tomat
+soğan|bawang
+tuz|garam
+şeker|gula
+kahve|kopi
+çorba|sup
+bal|madu
+tatlı|manis, hidangan manis
+acı|pedas, pahit`,
+"Tubuh":`baş|kepala
+saç|rambut
+yüz|wajah
+göz|mata
+kulak|telinga
+burun|hidung
+ağız|mulut
+diş|gigi
+dil|lidah, bahasa
+boyun|leher
+omuz|bahu
+kol|lengan
+el|tangan
+parmak|jari
+karın|perut
+bacak|kaki (tungkai)
+ayak|telapak kaki
+kalp|jantung`,
+"Tempat":`cami|masjid
+hastane|rumah sakit
+pazar|pasar
+market|toko swalayan
+lokanta|rumah makan
+otel|hotel
+banka|bank
+eczane|apotek
+postane|kantor pos
+park|taman
+şehir|kota
+köy|desa
+sokak|gang
+cadde|jalan raya
+havalimanı|bandara
+istasyon|stasiun
+durak|halte
+üniversite|universitas`,
+"Rumah":`oda|kamar
+mutfak|dapur
+banyo|kamar mandi
+bahçe|halaman, kebun
+kapı|pintu
+pencere|jendela
+sandalye|kursi
+yatak|tempat tidur
+yastık|bantal
+dolap|lemari
+lamba|lampu
+ayna|cermin
+tabak|piring
+bardak|gelas
+kaşık|sendok
+çatal|garpu
+bıçak|pisau
+anahtar|kunci`,
+"Perjalanan":`otobüs|bus
+tren|kereta
+uçak|pesawat
+gemi|kapal
+bisiklet|sepeda
+bilet|tiket
+yol|jalan, rute
+harita|peta
+sağ|kanan
+sol|kiri
+düz|lurus
+yakın|dekat
+uzak|jauh
+burada|di sini
+orada|di sana`,
+"Alam":`güneş|matahari
+yıldız|bintang
+gökyüzü|langit
+yağmur|hujan
+kar|salju
+rüzgâr|angin
+deniz|laut
+nehir|sungai
+dağ|gunung
+orman|hutan
+ağaç|pohon
+çiçek|bunga
+kedi|kucing
+köpek|anjing
+kuş|burung
+at|kuda
+inek|sapi
+koyun|domba`};
 const S={
 Kenalan:`Nasılsın?|Apa kabar?
 İyiyim, teşekkür ederim.|Saya baik, terima kasih.
@@ -115,15 +345,58 @@ const btn=(l,f,c='')=>`<button class="b ${c}" onclick="${f}">${l}</button>`;
 const arg=s=>`decodeURIComponent('${encodeURIComponent(s).replace(/'/g,'%27')}')`;
 function card([tr,id,now],save){return `<div class="k"><b class="tr" lang="tr">${tr}</b><small>Baca: ${baca(tr)}</small>${id}${now?`<small>Saya sedang: <b>${now}</b> (${baca(now)})</small>`:''}<div>${btn('Dengar',`say(${arg(tr)})`)}${btn('Ucapkan',`ucap(${arg(tr)},this)`)}${save?btn(H[tr]?'✓ Hafal':'Tandai hafal',`hafal(${arg(tr)})`,H[tr]?'on':''):''}</div></div>`}
 function hafal(t){H[t]?delete H[t]:H[t]=1;try{localStorage.setItem(KEY,JSON.stringify(H))}catch(e){}draw()}
-function quiz(){const a=ALL[Math.random()*ALL.length|0],o=[a];while(o.length<4){const x=ALL[Math.random()*ALL.length|0];if(!o.includes(x))o.push(x)}Q={a,o:o.sort(()=>Math.random()-.5)};draw();if(mode=='Dengar')say(a[0])}
+function quiz(){const a=ALL[Math.random()*ALL.length|0],o=[a];while(o.length<4){const x=ALL[Math.random()*ALL.length|0];if(!o.some(y=>y[0]==x[0]||y[1]==x[1]))o.push(x)}Q={a,o:o.sort(()=>Math.random()-.5)};draw();if(mode=='Dengar')say(a[0])}
 function jawab(i,el){if(Q.done)return;Q.done=1;total++;const ok=Q.o[i]==Q.a;if(ok)skor++;else el.classList.add('no');$('h').innerHTML=(ok?'Benar! ':'Belum tepat. ')+`<b>${Q.a[0]}</b> = ${Q.a[1]}<br>`+btn('Soal berikutnya','quiz()','on')}
 function draw(){let h='';
 if(tab=='Panduan')h=G.map(([j,i],n)=>`<details class="k" ${n?'':'open'}><summary><b>${j}</b></summary>${i}</details>`).join('');
-else if(tab=='Latih'){h='<p>Pilih jawaban yang benar. “Arti” melatih membaca, “Dengar” melatih telinga.</p>'+['Arti','Dengar'].map(x=>btn(x,`mode='${x}';quiz()`,x==mode?'on':'')).join('')+`<p>Skor ${skor}/${total}</p><div class="k">${mode=='Arti'?`Apa arti <b class="tr">${Q.a[0]}</b>?`:'Kata apa yang terdengar? '+btn('Putar lagi','say(Q.a[0])')}<div>${Q.o.map((o,i)=>btn(mode=='Arti'?o[1]:o[0],`jawab(${i},this)`)).join('')}</div><p id="h"></p></div>`}
+else if(tab=='Tensis')h=tensis();else if(tab=='Susun')h=susun();else if(tab=='Latih'){h='<p>Pilih jawaban yang benar. “Arti” melatih membaca, “Dengar” melatih telinga.</p>'+['Arti','Dengar'].map(x=>btn(x,`mode='${x}';quiz()`,x==mode?'on':'')).join('')+`<p>Skor ${skor}/${total}</p><div class="k">${mode=='Arti'?`Apa arti <b class="tr">${Q.a[0]}</b>?`:'Kata apa yang terdengar? '+btn('Putar lagi','say(Q.a[0])')}<div>${Q.o.map((o,i)=>btn(mode=='Arti'?o[1]:o[0],`jawab(${i},this)`)).join('')}</div><p id="h"></p></div>`}
 else{const D=tab=='Kata'?W:S;h=`<p>${tab=='Kata'?'Dengar, tirukan, lalu tandai “Hafal” jika sudah ingat tanpa melihat arti. Kata kerja berakhiran -mek atau -mak.':'Hafalkan kalimat utuh. Ini cara tercepat untuk mulai bercakap.'}</p>`+Object.keys(D).map(k=>btn(k,`cat.${tab}='${k}';draw()`,k==cat[tab]?'on':'')).join('')+btn(slow?'Suara: lambat':'Suara: normal','slow=!slow;draw()')+rows(D[cat[tab]]).map(r=>card(r,tab=='Kata')).join('')}
-$('m').innerHTML=h;$('st').textContent=`Versi 1 · hafal ${Object.keys(H).length}/${ALL.length} kata`;
-$('n').innerHTML=['Panduan','Kata','Kalimat','Latih'].map(x=>btn(x,`go('${x}')`,x==tab?'on':'').replace('class="b ','class="')).join('')}
+$('m').innerHTML=h;$('st').textContent=`Versi 3 · hafal ${Object.keys(H).length}/${ALL.length} kata`;
+$('n').innerHTML=['Panduan','Kata','Kalimat','Tensis','Susun','Latih'].map(x=>btn(x,`go('${x}')`,x==tab?'on':'').replace('class="b ','class="')).join('')}
 function go(x){tab=x;scrollTo(0,0);x=='Latih'?quiz():draw()}
-draw();
+const TV=rows(`gel|datang|geliyor|gelir
+git|pergi|gidiyor|gider
+yap|membuat|yapıyor|yapar
+ye|makan|yiyor|yer
+iç|minum|içiyor|içer
+oku|membaca|okuyor|okur
+yaz|menulis|yazıyor|yazar
+konuş|berbicara|konuşuyor|konuşur
+uyu|tidur|uyuyor|uyur
+al|mengambil|alıyor|alır`);
+const TN=[['Sedang','sedang terjadi sekarang. Akhiran -iyor.'],['Lampau','sudah terjadi dan kita tahu sendiri. Akhiran -di / -ti.'],['Akan','rencana atau perkiraan. Akhiran -ecek / -acak.'],['Kebiasaan','rutin, sifat umum, atau kesediaan. Akhiran -ir / -er.'],['Ternyata','baru diketahui atau kata orang. Akhiran -miş.'],['Harus','kewajiban. Akhiran -meli / -malı.']];
+let tv=0,tn=0,tm=0;
+const lv=s=>(s.match(/[aeıioöuü]/g)||[]).pop(),I=s=>({a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'})[lv(s)],A=s=>'aıou'.includes(lv(s))?'a':'e',vok=s=>/[aeıioöuü]$/.test(s);
+function konj(v,t,m,p){const r=v[0];let n=r+'m'+A(r),s;
+if(m==1)s=[r+'m'+I(r)+'yor',n+'d'+I(n),n+'y'+A(n)+'c'+A(n)+'k',n+'z',n+'m'+I(n)+'ş',n+'m'+A(n)+'l'+I(n+'m'+A(n))][t];
+else{const d=r=='git'?'gid':r,f=r=='ye'?'yiyecek':d+(vok(d)?'y':'')+A(r)+'c'+A(r)+'k';s=[v[2],r+(/[pçtkfhsş]$/.test(r)?'t':'d')+I(r),f,v[3],r+'m'+I(r)+'ş',r+'m'+A(r)+'l'+I(r+A(r))][t]}
+const i=I(s),a=A(s),lar='l'+a+'r';
+const end=(w,p)=>{const i=I(w),y=vok(w)?'y':'',b=/k$/.test(w)&&w.length>2?w.slice(0,-1)+'ğ':w;return[b+y+i+'m',w+'s'+i+'n',w,b+y+i+'z',w+'s'+i+'n'+i+'z',w+'l'+A(w)+'r'][p]};
+const past=p=>s+['m','n','','k','n'+i+'z',lar][p];
+if(m==2){const q='m'+i;if(t==1)return past(p)+' '+'m'+I(past(p))+'?';if(p==5)return s+lar+' m'+A(s+lar).replace('a','ı').replace('e','i')+'?';return s+' '+end(q,p)+'?'}
+if(t==1)return past(p);
+if(t==3&&m==1&&(p==0||p==3))return p?n+'y'+I(n)+'z':n+'m';
+return end(s,p)}
+function tensis(){const v=TV[tv];return '<p>Kata dasar didapat dengan membuang -mek/-mak. Lalu tambahkan akhiran waktu, kemudian akhiran orang. Pilih kata kerja, waktu, dan bentuknya.</p>'+TV.map((x,i)=>btn(x[0],`tv=${i};draw()`,i==tv?'on':'')).join('')+'<hr>'+TN.map((x,i)=>btn(x[0],`tn=${i};draw()`,i==tn?'on':'')).join('')+'<hr>'+['Positif','Negatif','Tanya'].map((x,i)=>btn(x,`tm=${i};draw()`,i==tm?'on':'')).join('')+`<div class="k"><b>${TN[tn][0]}</b>: ${TN[tn][1]}<br>Kata kerja: <b>${v[0]}</b> (${v[1]})</div>`+['Ben (saya)','Sen (kamu)','O (dia)','Biz (kami)','Siz (Anda/kalian)','Onlar (mereka)'].map((o,p)=>{const f=konj(v,tn,tm,p);return`<div class="k"><small>${o}</small><b class="tr">${f}</b><small>Baca: ${baca(f)}</small>${btn('Dengar',`say(${arg(f)})`)}</div>`}).join('')}
+const SK=rows(`Ben çay içiyorum|Saya sedang minum teh
+Sen kitap okuyorsun|Kamu sedang membaca buku
+Annem yemek yapıyor|Ibu saya sedang memasak
+Biz okula gidiyoruz|Kami sedang pergi ke sekolah
+Dün eve geldim|Kemarin saya pulang ke rumah
+Yarın pazara gideceğim|Besok saya akan pergi ke pasar
+Bu ev çok büyük|Rumah ini sangat besar
+Benim adım Ali|Nama saya Ali
+Kedi masanın altında uyuyor|Kucing tidur di bawah meja
+Ben Türkçe öğreniyorum|Saya sedang belajar bahasa Turki
+Her sabah süt içerim|Setiap pagi saya minum susu
+Babam arabayı yıkadı|Ayah saya sudah mencuci mobil
+Sen nereye gidiyorsun|Kamu mau pergi ke mana
+Bugün hava çok sıcak|Hari ini udara sangat panas
+Ben et yemiyorum|Saya tidak makan daging`);
+let U={k:-1};
+function newS(){U.k=(U.k+1)%SK.length;U.w=SK[U.k][0].split(' ').map((w,i)=>[w,i]).sort(()=>Math.random()-.5);U.p=[]}
+function pick(i){U.p.includes(i)?U.p=U.p.filter(x=>x!=i):U.p.push(i);draw()}
+function susun(){const [t,id]=SK[U.k],kata=i=>U.w.find(x=>x[1]==i)[0],jw=U.p.map(kata).join(' '),full=U.p.length==U.w.length;return`<p>Ketuk kata sesuai urutan. Ingat: kata kerja biasanya di akhir. Ketuk lagi untuk membatalkan.</p><div class="k"><small>Soal ${U.k+1}/${SK.length}</small><b>${id}</b><p class="tr">${U.p.map(i=>btn(kata(i),`pick(${i})`,'on')).join('')||'…'}</p>${U.w.filter(x=>!U.p.includes(x[1])).map(x=>btn(x[0],`pick(${x[1]})`)).join('')}<p>${full?(jw==t?'Benar! '+btn('Dengar',`say(${arg(t)})`):'Belum tepat. Ketuk kata di atas untuk memperbaiki.'):''}</p>${btn('Lihat jawaban',`this.outerHTML='<p><b>'+decodeURIComponent('${encodeURIComponent(t)}')+'</b></p>'`)}${btn('Soal berikutnya','newS();draw()')}</div>`}
+newS();draw();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 </script></body></html>
