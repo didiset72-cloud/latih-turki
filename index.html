@@ -1,0 +1,129 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Latih Turki – belajar dari nol</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#123b63"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f8fa;--c:#fff;--t:#14283a;--a:#123b63;--q:#0e8c95;--r:#b91c3c}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a26;--c:#172a3b;--t:#e8f1f5;--q:#4cc4cc;--r:#ff7a90;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--a);color:#fff;padding:14px 16px;border-bottom:6px double #4cc4cc}h1{margin:0;font-size:22px}
+main{max-width:640px;margin:auto;padding:12px 12px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:2px solid var(--q)}
+nav button{flex:1;border:0;background:none;color:var(--t);padding:14px 2px}nav .on{color:var(--q);font-weight:700}
+.k{background:var(--c);border-left:4px solid var(--q);padding:10px 14px;margin:10px 0;border-radius:6px}
+b.tr{font-size:20px}small{display:block;opacity:.75}
+button{font:inherit;cursor:pointer}.b{background:var(--c);color:var(--t);border:1px solid var(--q);border-radius:20px;padding:5px 12px;margin:4px 4px 0 0}
+.b.on{background:var(--q);color:#fff}.no{border-color:var(--r);color:var(--r)}
+</style></head><body><header><h1>Latih Turki</h1><span id="st"></span></header><main id="m"></main><nav id="n"></nav>
+<script>
+const rows=s=>s.trim().split('\n').map(x=>x.split('|'));
+const W={
+Sapaan:`Merhaba|halo
+Günaydın|selamat pagi
+İyi günler|selamat siang
+İyi akşamlar|selamat malam (saat bertemu)
+İyi geceler|selamat tidur
+Hoşça kal|selamat tinggal (diucapkan yang pergi)
+Güle güle|selamat jalan (diucapkan yang tinggal)
+Teşekkür ederim|terima kasih
+Rica ederim|sama-sama
+Lütfen|tolong
+Özür dilerim|saya minta maaf
+Evet|ya
+Hayır|tidak`,
+Angka:`bir|satu
+iki|dua
+üç|tiga
+dört|empat
+beş|lima
+altı|enam
+yedi|tujuh
+sekiz|delapan
+dokuz|sembilan
+on|sepuluh
+yirmi|dua puluh
+yüz|seratus`,
+Orang:`ben|saya
+sen|kamu
+o|dia
+biz|kami, kita
+siz|Anda, kalian
+onlar|mereka
+anne|ibu
+baba|ayah
+kardeş|saudara kandung
+arkadaş|teman
+öğretmen|guru
+öğrenci|murid, mahasiswa`,
+Benda:`ev|rumah
+okul|sekolah
+kitap|buku
+kalem|pena
+masa|meja
+su|air
+ekmek|roti
+çay|teh
+para|uang
+araba|mobil`,
+"Kata kerja":`gelmek|datang|geliyorum
+gitmek|pergi|gidiyorum
+yapmak|membuat, melakukan|yapıyorum
+yemek|makan|yiyorum
+içmek|minum|içiyorum
+okumak|membaca|okuyorum
+yazmak|menulis|yazıyorum
+konuşmak|berbicara|konuşuyorum
+uyumak|tidur|uyuyorum
+almak|mengambil, membeli|alıyorum
+vermek|memberi|veriyorum
+istemek|ingin|istiyorum
+bilmek|tahu|biliyorum
+sevmek|suka, sayang|seviyorum
+çalışmak|bekerja, belajar|çalışıyorum
+öğrenmek|mempelajari|öğreniyorum`};
+const S={
+Kenalan:`Nasılsın?|Apa kabar?
+İyiyim, teşekkür ederim.|Saya baik, terima kasih.
+Adın ne?|Siapa namamu?
+Benim adım Rina.|Nama saya Rina.
+Nerelisin?|Kamu orang mana?
+Endonezyalıyım.|Saya orang Indonesia.
+Memnun oldum.|Senang berkenalan.`,
+"Sehari-hari":`Anlamıyorum.|Saya tidak mengerti.
+Tekrar eder misiniz?|Bisakah Anda ulangi?
+Yavaş konuşun, lütfen.|Tolong bicara pelan.
+Bu ne kadar?|Ini berapa harganya?
+Tuvalet nerede?|Di mana toilet?
+Yardım eder misiniz?|Bisakah Anda membantu?
+Biraz Türkçe biliyorum.|Saya tahu sedikit bahasa Turki.`};
+const G=[
+['Mulai dari sini','Ikuti urutan: <b>Panduan</b> (baca cara bunyi huruf), <b>Kata</b> (10 kata sehari), <b>Kalimat</b>, lalu <b>Latih</b>. Belajar 15 menit setiap hari lebih baik daripada lama tetapi jarang. Ulangi ucapan dengan suara keras.'],
+['1. Huruf dan bunyi','Bahasa Turki punya 29 huruf Latin, umumnya dibaca sesuai tulisan. Tidak ada q, w, x.<br>c = j · ç = c · ş = sy · j = seperti “zh”<br>e = é · ı = e pada “emas” · i = i<br>ö = eu (Sunda) · ü = ucapkan “i” dengan bibir bulat<br>ğ tidak dibunyikan keras; ia memanjangkan vokal sebelumnya.<br>“Cara baca” di aplikasi hanya perkiraan. Dengarkan suaranya juga.'],
+['2. Susunan kalimat','Kata kerja ada di akhir: Subjek, Objek, Kata kerja.<br><b>Ben çay içiyorum.</b> (saya, teh, minum) = Saya minum teh.<br>Kata ganti boleh dibuang karena akhiran sudah menunjukkan pelakunya.'],
+['3. Harmoni vokal','Akhiran berubah mengikuti vokal terakhir kata.<br>Setelah a, ı, o, u memakai <b>-lar</b>: kitaplar (buku-buku).<br>Setelah e, i, ö, ü memakai <b>-ler</b>: evler (rumah-rumah).'],
+['4. Saya, kamu, dia (sedang)','Contoh gelmek (datang):<br>geliyorum (saya), geliyorsun (kamu), geliyor (dia), geliyoruz (kami), geliyorsunuz (kalian), geliyorlar (mereka).'],
+['5. Lampau dan akan datang','geldim = saya sudah datang<br>geleceğim = saya akan datang<br>Akhirannya ikut berubah menurut vokal dan konsonan kata.'],
+['6. Tidak dan pertanyaan','Sisipkan -m(a/e): gelmiyorum = saya tidak datang.<br>Untuk benda atau sifat pakai <b>değil</b>: Öğretmen değilim = saya bukan guru.<br>Pertanyaan ya/tidak memakai mi/mı/mu/mü terpisah: Geliyor musun? = Apakah kamu datang?'],
+['7. Milik dan tempat','evim (rumahku), evin (rumahmu), evi (rumahnya).<br>evde = di rumah, okulda = di sekolah, eve = ke rumah, evden = dari rumah.']];
+const M={c:'j',ç:'c',ş:'sy',ı:'e',e:'é',ö:'eu',j:'zh'};
+const baca=s=>[...s.toLocaleLowerCase('tr')].map((c,i,a)=>c=='ğ'?(M[a[i-1]]||a[i-1]||''):M[c]||c).join('');
+const $=id=>document.getElementById(id),KEY='latihturki';
+let H={};try{H=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const ALL=Object.values(W).flatMap(rows);
+let tab='Panduan',cat={Kata:'Sapaan',Kalimat:'Kenalan'},Q,skor=0,total=0,mode='Arti',slow=false;
+function say(t){if(!window.speechSynthesis)return alert('Browser ini belum mendukung suara. Coba Chrome.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('tr'));if(v)u.voice=v;u.rate=slow?.6:.9;speechSynthesis.speak(u)}
+const norm=s=>s.toLocaleLowerCase('tr').replace(/[.?,!]/g,'').trim();
+function ucap(t,el){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return el.textContent='Fitur ucap belum didukung di sini';const r=new R();r.lang='tr-TR';el.textContent='Mendengarkan…';r.onresult=e=>{const h=e.results[0][0].transcript;el.textContent=(norm(h)==norm(t)?'Bagus! ':'Coba lagi. ')+'Terdengar: '+h};r.onerror=()=>el.textContent='Belum terdengar. Cek izin mikrofon dan internet.';r.start()}
+const btn=(l,f,c='')=>`<button class="b ${c}" onclick="${f}">${l}</button>`;
+const arg=s=>`decodeURIComponent('${encodeURIComponent(s).replace(/'/g,'%27')}')`;
+function card([tr,id,now],save){return `<div class="k"><b class="tr" lang="tr">${tr}</b><small>Baca: ${baca(tr)}</small>${id}${now?`<small>Saya sedang: <b>${now}</b> (${baca(now)})</small>`:''}<div>${btn('Dengar',`say(${arg(tr)})`)}${btn('Ucapkan',`ucap(${arg(tr)},this)`)}${save?btn(H[tr]?'✓ Hafal':'Tandai hafal',`hafal(${arg(tr)})`,H[tr]?'on':''):''}</div></div>`}
+function hafal(t){H[t]?delete H[t]:H[t]=1;try{localStorage.setItem(KEY,JSON.stringify(H))}catch(e){}draw()}
+function quiz(){const a=ALL[Math.random()*ALL.length|0],o=[a];while(o.length<4){const x=ALL[Math.random()*ALL.length|0];if(!o.includes(x))o.push(x)}Q={a,o:o.sort(()=>Math.random()-.5)};draw();if(mode=='Dengar')say(a[0])}
+function jawab(i,el){if(Q.done)return;Q.done=1;total++;const ok=Q.o[i]==Q.a;if(ok)skor++;else el.classList.add('no');$('h').innerHTML=(ok?'Benar! ':'Belum tepat. ')+`<b>${Q.a[0]}</b> = ${Q.a[1]}<br>`+btn('Soal berikutnya','quiz()','on')}
+function draw(){let h='';
+if(tab=='Panduan')h=G.map(([j,i],n)=>`<details class="k" ${n?'':'open'}><summary><b>${j}</b></summary>${i}</details>`).join('');
+else if(tab=='Latih'){h='<p>Pilih jawaban yang benar. “Arti” melatih membaca, “Dengar” melatih telinga.</p>'+['Arti','Dengar'].map(x=>btn(x,`mode='${x}';quiz()`,x==mode?'on':'')).join('')+`<p>Skor ${skor}/${total}</p><div class="k">${mode=='Arti'?`Apa arti <b class="tr">${Q.a[0]}</b>?`:'Kata apa yang terdengar? '+btn('Putar lagi','say(Q.a[0])')}<div>${Q.o.map((o,i)=>btn(mode=='Arti'?o[1]:o[0],`jawab(${i},this)`)).join('')}</div><p id="h"></p></div>`}
+else{const D=tab=='Kata'?W:S;h=`<p>${tab=='Kata'?'Dengar, tirukan, lalu tandai “Hafal” jika sudah ingat tanpa melihat arti. Kata kerja berakhiran -mek atau -mak.':'Hafalkan kalimat utuh. Ini cara tercepat untuk mulai bercakap.'}</p>`+Object.keys(D).map(k=>btn(k,`cat.${tab}='${k}';draw()`,k==cat[tab]?'on':'')).join('')+btn(slow?'Suara: lambat':'Suara: normal','slow=!slow;draw()')+rows(D[cat[tab]]).map(r=>card(r,tab=='Kata')).join('')}
+$('m').innerHTML=h;$('st').textContent=`Versi 1 · hafal ${Object.keys(H).length}/${ALL.length} kata`;
+$('n').innerHTML=['Panduan','Kata','Kalimat','Latih'].map(x=>btn(x,`go('${x}')`,x==tab?'on':'').replace('class="b ','class="')).join('')}
+function go(x){tab=x;scrollTo(0,0);x=='Latih'?quiz():draw()}
+draw();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>

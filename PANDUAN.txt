@@ -1,0 +1,22 @@
+MENCOBA: ekstrak zip, klik index.html (buka dengan Chrome).
+
+PASANG DI HP LEWAT GITHUB
+1. Daftar di github.com (Sign up), verifikasi email.
+2. Tombol + > New repository. Nama: latih-turki. Pilih Public > Create.
+3. Klik "uploading an existing file". Unggah ISI folder hasil ekstrak (bukan zip-nya) > Commit changes.
+4. Settings > Pages > Source: Deploy from a branch > Branch: main, /(root) > Save.
+5. Tunggu beberapa menit, buka https://NAMAUSER.github.io/latih-turki/
+6. Android (Chrome): menu titik tiga > Instal aplikasi / Tambahkan ke layar utama.
+   iPhone (Safari): tombol Bagikan > Tambah ke Layar Utama.
+
+UPDATE: Add file > Upload files, unggah file baru dengan nama sama > Commit.
+Tutup lalu buka lagi aplikasinya. Data "Hafal" tetap ada selama alamatnya sama.
+
+RENCANA UPDATE
+1 (sekarang): panduan huruf dan tata bahasa dasar, kata, kalimat, kuis, ucap.
+2: kosakata diperbanyak (sekitar 300) per tema.
+3: tabel tensis lengkap dan latihan menyusun kalimat.
+4: percakapan bermain peran dan listening.
+5: rekam suara sendiri, catatan, cadangan data.
+6: level A1-A2, ujian per level, pengulangan terjadwal.
+Sebaiknya isi materi diperiksa penutur atau guru bahasa Turki.
